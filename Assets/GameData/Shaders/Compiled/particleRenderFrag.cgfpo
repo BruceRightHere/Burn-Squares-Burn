@@ -1,0 +1,20 @@
+!!FP1.0
+# cgc version 3.1.0013, build date Apr 18 2012
+# command line args: -profile fp30
+# source file: particleRenderFrag.cgf
+#vendor NVIDIA Corporation
+#version 3.1.0.13
+#profile fp30
+#program main
+#semantic main.diffuse
+#var float2 input.uv : $vin.TEXCOORD0 : TEX0 : 0 : 1
+#var float4 input.color : $vin.COLOR0 : COL0 : 0 : 1
+#var sampler2D diffuse :  : texunit 0 : 1 : 1
+#var float4 main : $vout.COLOR : COL : -1 : 1
+TEX   R0.xyz, f[TEX0], TEX0, 2D;
+MAXR  R0.w, R0.y, R0.z;
+MAXR  R0.w, R0.x, R0;
+ADDR_SAT R0.w, R0, {-0.25}.x;
+MULR  o[COLR], R0, f[COL0];
+END
+# 5 instructions, 1 R-regs, 0 H-regs
